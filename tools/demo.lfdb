@@ -1,0 +1,17 @@
+# Both updates use version 0. Only the first one should stick.
+put AAPL.bid 189.50
+get AAPL.bid
+cas AAPL.bid 0 189.55
+cas AAPL.bid 0 189.60
+get AAPL.bid
+
+put position 100
+incr position 10
+incr position 10
+
+# Four workers share the same counter. Expect 120 + 4 * 250,000 = 1,000,120.
+race position 4 250000
+
+# Add 200,000 keys with 48-byte values, then check memory usage.
+fill 200000 order 48
+stats
